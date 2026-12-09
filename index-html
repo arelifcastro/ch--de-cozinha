@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de Presentes - Areli & Jordan</title>
+    <title>Lista de Presentes - Gisele & Gabriel</title>
     
     <!-- Bibliotecas Externas -->
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
@@ -175,6 +175,7 @@
             const [gifts, setGifts] = useState([]);
             const [rsvps, setRsvps] = useState([]);
             const [siteConfig, setSiteConfig] = useState({
+                coupleNames: "Gisele & Gabriel",
                 eventTitle: "Chá de Casa Nova",
                 eventDate: "21 de Fevereiro, 2026",
                 eventLocation: "Salão de Festas",
@@ -308,6 +309,10 @@
                 return () => { unsubGifts(); unsubRsvps(); unsubConfig(); };
             }, [user]);
 
+            useEffect(() => {
+                document.title = `Lista de Presentes - ${siteConfig.coupleNames || 'Gisele & Gabriel'}`;
+            }, [siteConfig.coupleNames]);
+
             const handleToggleGift = async (gift) => {
                 if (!user || isReserving) return;
                 setIsReserving(true);
@@ -415,7 +420,7 @@
                         <>
                             <div className={`${THEME.primary} text-white py-20 px-4 text-center shadow-inner relative overflow-hidden`}>
                                 <div className="max-w-4xl mx-auto relative z-10">
-                                    <h1 className="text-7xl md:text-9xl font-script mb-4 text-[#d2b48c] drop-shadow-md">Areli & Jordan</h1>
+                                    <h1 className="text-7xl md:text-9xl font-script mb-4 text-[#d2b48c] drop-shadow-md">{siteConfig.coupleNames || "Gisele & Gabriel"}</h1>
                                     <h2 className="text-lg uppercase tracking-[0.3em] font-medium opacity-80 mb-8">{siteConfig.eventTitle}</h2>
                                     
                                     <button onClick={() => setShowRsvpModal(true)} className={`px-10 py-4 rounded-full font-bold shadow-2xl transition-transform hover:scale-105 active:scale-95 text-sm uppercase tracking-widest ${currentUserRsvp?.status === 'confirmed' ? 'bg-green-600 text-white' : currentUserRsvp?.status === 'declined' ? 'bg-red-600 text-white' : 'bg-white text-[#2f3b1c]'}`}>
@@ -627,11 +632,12 @@
                                     <div className="bg-white p-8 rounded-[3rem] border fade-in space-y-6">
                                         <h3 className="font-serif font-bold text-xl mb-4">Site</h3>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-left">
+                                            <div><label className="text-[10px] font-bold uppercase text-gray-400 block mb-1">Nome do Casal</label><input className="w-full p-4 border rounded-2xl" value={siteConfig.coupleNames || ''} onChange={e => setSiteConfig({...siteConfig, coupleNames: e.target.value})} placeholder="Ex: Gisele & Gabriel" /></div>
                                             <div><label className="text-[10px] font-bold uppercase text-gray-400 block mb-1">Título</label><input className="w-full p-4 border rounded-2xl" value={siteConfig.eventTitle} onChange={e => setSiteConfig({...siteConfig, eventTitle: e.target.value})} /></div>
                                             <div><label className="text-[10px] font-bold uppercase text-gray-400 block mb-1">Data</label><input className="w-full p-4 border rounded-2xl" value={siteConfig.eventDate} onChange={e => setSiteConfig({...siteConfig, eventDate: e.target.value})} /></div>
                                             <div><label className="text-[10px] font-bold uppercase text-gray-400 block mb-1">Local</label><input className="w-full p-4 border rounded-2xl" value={siteConfig.eventLocation} onChange={e => setSiteConfig({...siteConfig, eventLocation: e.target.value})} /></div>
                                             <div><label className="text-[10px] font-bold uppercase text-gray-400 block mb-1">PIX</label><input className="w-full p-4 border rounded-2xl" value={siteConfig.pixKey} onChange={e => setSiteConfig({...siteConfig, pixKey: e.target.value})} /></div>
-                                            <div className="md:col-span-2"><label className="text-[10px] font-bold uppercase text-gray-400 block mb-1">Cartão (Link)</label><input className="w-full p-4 border rounded-2xl" value={siteConfig.mercadoPagoLink || ''} onChange={e => setSiteConfig({...siteConfig, mercadoPagoLink: e.target.value})} placeholder="Ex: mercadopago.com.br/link..." /></div>
+                                            <div><label className="text-[10px] font-bold uppercase text-gray-400 block mb-1">Cartão (Link)</label><input className="w-full p-4 border rounded-2xl" value={siteConfig.mercadoPagoLink || ''} onChange={e => setSiteConfig({...siteConfig, mercadoPagoLink: e.target.value})} placeholder="Ex: mercadopago.com.br/link..." /></div>
                                         </div>
                                         <button onClick={async () => { await db.collection('artifacts').doc(appId).collection('public').doc('data').collection('site_config').doc('main').set(siteConfig); showMsg('Site atualizado!'); }} className={`w-full py-4 rounded-2xl text-white font-black uppercase tracking-widest text-xs ${THEME.primary}`}>Salvar Site</button>
                                     </div>
